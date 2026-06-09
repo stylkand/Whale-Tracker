@@ -1,136 +1,89 @@
 # Whale Tracker
 
-A real-time blockchain transaction monitoring application that tracks large Ethereum transactions (whale transactions) and provides institutional activity analysis.
+A blockchain transaction monitoring app that watches for large Ethereum trades (Whales).
 
-## Overview
+## What This Does
 
-Whale Tracker is a full-stack web application designed to monitor and analyze large cryptocurrency transactions on the Ethereum blockchain. The application fetches transaction data from public blockchain APIs, processes institutional wallet information, and presents real-time analytics through an interactive dashboard.
+Whale Tracker is basically a dashboard for tracking big money moves on Ethereum. It pulls data from public blockchain APIs and shows you:
 
-## What the Application Does
+- **Large transactions** as they happen (usually anything over $1M)
+- **Who's moving money** especially institutional wallets like exchanges and custodians
+- **Real-time ETH prices** so you can see actual USD values
+- **Charts and breakdowns** of where the whale activity is concentrated
 
-1. **Real-time Transaction Monitoring**: Fetches and displays Ethereum transactions exceeding specified value thresholds (typically >$1M USD equivalent)
+Think of it as a scanner for institutional activity on the blockchain.
 
-2. **Institutional Wallet Tracking**: Identifies and tracks transactions from known institutional wallets (exchanges, custodians, market makers)
+## Stack
 
-3. **Price Data Integration**: Retrieves current ETH/USD exchange rates and calculates transaction values in real-time
+**Frontend:**
+- React 18 + TypeScript
+- Vite for fast builds
+- Tailwind for styling
+- Recharts for the charts
 
-4. **Transaction Analytics**: Provides visualizations of transaction volume, whale activity patterns, and institutional flows
+**Data:**
+- Etherscan API (transaction data)
+- CoinGecko API (price feeds)
 
-5. **Advanced Filtering**: Allows users to filter transactions by amount, wallet type, time range, and counterparty
+**Deployment:**
+- Vercel (frontend)
+- Docker if you want to self-host
 
-## Technology Stack
-
-### Frontend
-- **React 18**: UI component library and state management
-- **Vite 5**: Build tool and development server with ES modules support
-- **TypeScript/JavaScript**: Application logic and component development
-- **Tailwind CSS 3**: Utility-first CSS framework for styling
-- **Recharts**: React charting library for data visualization
-
-### APIs and Data Sources
-- **Etherscan API**: Blockchain transaction data and account information
-- **CoinGecko API**: Cryptocurrency price feeds and market data
-
-### Build and Deployment
-- **Vite**: Fast build tool with hot module replacement (HMR)
-- **Vercel**: Frontend hosting and continuous deployment
-- **Docker**: Application containerization for production deployments
-- **Docker Compose**: Multi-container orchestration for local development
-
-### CI/CD and DevOps
-- **GitHub Actions**: Automated testing, building, and deployment pipeline
-- **Node.js 18+**: JavaScript runtime environment
-
-### Development Tools
-- **ESLint**: Code quality and linting
-- **npm**: Package manager and dependency management
-
-## Project Architecture
+## Project Layout
 
 ```
 whale-tracker/
 ├── src/
-│   ├── components/          # React components
-│   │   ├── Dashboard.jsx    # Main container component
+│   ├── components/
+│   │   ├── Dashboard.jsx       # Main view
 │   │   ├── TransactionTable.jsx
 │   │   ├── VolumeChart.jsx
 │   │   └── TopWhales.jsx
-│   ├── hooks/               # Custom React hooks
-│   │   └── useTransactions.js
-│   ├── services/            # API integration layer
-│   │   ├── etherscan.js     # Etherscan API wrapper
-│   │   └── coinGecko.js     # CoinGecko API wrapper
-│   ├── App.jsx              # Root component
-│   ├── main.jsx             # Entry point
-│   ├── App.css
-│   └── index.css
-├── .github/workflows/       # GitHub Actions pipelines
-│   ├── ci.yml
-│   ├── deploy.yml
-│   ├── code-quality.yml
-│   └── docker.yml
-├── Dockerfile               # Production Docker image
-├── docker-compose.yml       # Local development environment
-├── vite.config.js          # Vite configuration
-├── vercel.json             # Vercel deployment config
-└── package.json            # Dependencies and scripts
+│   ├── hooks/
+│   │   └── useTransactions.js  # Data fetching logic
+│   ├── services/
+│   │   ├── etherscan.js        # Etherscan wrapper
+│   │   └── coinGecko.js        # Price feeds
+│   ├── App.jsx
+│   └── main.jsx
+├── .github/workflows/          # CI/CD stuff
+├── Dockerfile
+├── docker-compose.yml
+├── vite.config.js
+├── vercel.json
+└── package.json
 ```
 
-## Core Features
+## Features
 
-### Transaction Monitoring
-- Real-time fetching of blockchain transactions via Etherscan API
-- Configurable transaction amount thresholds
-- Transaction metadata including from/to addresses, hash, timestamp, and value
+**Transaction Monitoring**
+- Pulls live blockchain data via Etherscan
+- Filters for large transactions (customizable threshold)
+- Shows wallet addresses, tx hash, timestamp, and value
 
-### Institutional Detection
-- Known wallet address database for major exchanges and custodians
-- Automatic classification of transaction counterparties
-- Institutional vs. retail transaction breakdown
+**Institutional Tracking**
+- Recognizes known exchange and custodian wallets
+- Labels transactions automatically (e.g., "From Coinbase")
+- Separates whale activity from regular transactions
 
-### Price Data
-- Real-time ETH/USD price feeds from CoinGecko
-- Automatic value calculation in USD
-- Price caching to minimize API calls
+**Price Integration**
+- ETH/USD prices updated in real-time
+- Calculates USD values for every transaction
+- Caches prices to avoid hammering the API
 
-### Visualization
-- Transaction volume charts (Bar charts using Recharts)
-- Top whale address rankings
-- Time-series analytics
-- Responsive design for desktop and mobile
+**Visualizations**
+- Charts showing transaction volume over time
+- Leaderboard of most active whale addresses
+- Mobile-responsive design
 
-### Data Processing
-- Asynchronous data fetching with error handling
-- Automatic refresh intervals (30 seconds default)
-- Data filtering and sorting
-- Address label resolution
+## Getting Started
 
-## API Integration
-
-### Etherscan API
-- Endpoint: `https://api.etherscan.io/api`
-- Methods used:
-  - Transaction list for account addresses
-  - Block data retrieval
-  - Gas price information
-- Rate limiting: Free tier allows ~5 requests/second
-
-### CoinGecko API
-- Endpoint: `https://api.coingecko.com/api/v3`
-- Methods used:
-  - Simple price queries
-  - Market data
-  - Historical data (optional)
-- Rate limiting: Free tier allows ~10 requests/minute
-
-## Development Setup
-
-### Prerequisites
-- Node.js 18.0.0 or higher
-- npm 9.0.0 or higher
+### What You Need
+- Node.js 18+
+- npm 9+
 - Git
 
-### Installation
+### Setup
 
 ```bash
 git clone https://github.com/username/whale-tracker.git
@@ -138,215 +91,95 @@ cd whale-tracker
 npm install
 ```
 
-### Configuration
+### Environment Variables
 
-Create `.env` file:
+Create a `.env` file:
 ```
-VITE_ETHERSCAN_API_KEY=your_etherscan_api_key
-VITE_COINGECKO_API_KEY=your_coingecko_api_key
+VITE_ETHERSCAN_API_KEY=your_key_here
+VITE_COINGECKO_API_KEY=your_key_here
 ```
 
-Obtain API keys:
-1. Etherscan: https://etherscan.io/apis
-2. CoinGecko: https://www.coingecko.com/en/api
+Get your keys from:
+- Etherscan: https://etherscan.io/apis
+- CoinGecko: https://www.coingecko.com/en/api
 
-### Running Locally
+### Run It Locally
 
 ```bash
 npm run dev
 ```
 
-Development server starts at `http://localhost:5173`
+App opens at `http://localhost:5173`
 
-### Building for Production
+### Build for Production
 
 ```bash
 npm run build
 npm run preview
 ```
 
-Build output is in `dist/` directory.
+Output goes to the `dist/` folder.
 
-## Deployment
+## Deploying
 
-### Vercel Deployment
+**On Vercel:**
+1. Connect your GitHub repo to Vercel
+2. Add your API keys as environment variables
+3. Push to main and it auto-deploys
 
-1. Connect GitHub repository to Vercel
-2. Set environment variables in Vercel project settings
-3. Deploy automatically on push to main branch
+The `vercel.json` config handles the rest.
 
-Configuration via `vercel.json`:
-- Build command: `npm run build`
-- Output directory: `dist`
-- Framework: Vite
-
-### Docker Deployment
-
+**Docker:**
 ```bash
 docker-compose up
 ```
 
-Multi-stage Dockerfile:
-- Build stage: Compiles React/Vite application
-- Runtime stage: Serves static files with Node.js
+App runs on port 3000.
 
-Container runs on port 3000.
+## How the APIs Work
 
-## CI/CD Pipeline
+**Etherscan:**
+- Gets transaction lists, block data, gas prices
+- Free tier: ~5 requests/second (can get rate-limited)
+- We batch queries and handle retries
 
-### GitHub Actions Workflows
+**CoinGecko:**
+- Feeds us current prices and market data
+- Free tier: ~10 requests/minute
+- Prices are cached for 60 seconds to reduce calls
 
-**CI Workflow (ci.yml)**
-- Runs on push to main/develop branches and pull requests
-- Tests on Node.js 18, 20, 22
-- Runs linting checks
-- Builds application
-- Checks bundle size
-- Uploads build artifacts
+## Things to Know
 
-**Deploy Workflow (deploy.yml)**
-- Triggers on push to main branch
-- Builds application
-- Deploys to Vercel
-- Creates preview deployments for PRs
-
-**Code Quality Workflow (code-quality.yml)**
-- ESLint validation
-- Dependency security audit
-- Console statement detection
-- TODO/FIXME comment flagging
-
-**Docker Workflow (docker.yml)**
-- Builds Docker image
-- Pushes to GitHub Container Registry
-- Tags with commit SHA and latest
-
-## Performance Considerations
-
-### API Call Optimization
-- Price data caching with 60-second TTL
-- Batch transaction queries where possible
-- Automatic rate-limit handling
-
-### Frontend Optimization
-- Code splitting via Vite
-- Lazy component loading
-- Recharts automatic optimization
-- CSS minification in production
-
-### Bundle Size
-- Target: <1MB gzipped
-- Monitored in CI pipeline
-- Dependencies tree-shaken during build
-
-## Monitoring and Analytics
-
-The application includes:
-- Build size tracking
-- API response time monitoring
-- Error rate tracking
-- Transaction processing metrics
-
-## Data Flow
-
-```
-User Request
-    ↓
-React Component (Dashboard)
-    ↓
-Custom Hook (useTransactions)
-    ↓
-API Services (etherscan.js, coinGecko.js)
-    ↓
-External APIs (Etherscan, CoinGecko)
-    ↓
-Data Processing & Caching
-    ↓
-Component Re-render
-    ↓
-Browser Rendering
-```
+- **Data freshness**: We rely on public APIs, so there's some lag. It's not true real-time.
+- **Rate limits**: Etherscan's free tier caps out pretty quick if you're hammering it
+- **Wallet labels**: We only recognize major known addresses. Most wallets won't be labeled
+- **Bundle size**: We try to keep it under 1MB gzipped
 
 ## Error Handling
 
-- API request failures with fallback values
-- Network error detection and user notification
-- Graceful degradation when APIs are unavailable
-- Console error logging for debugging
+The app handles API failures gracefully:
+- If Etherscan goes down, we show cached data
+- Network errors get displayed to the user
+- Errors are logged to the console for debugging
 
-## Browser Support
+## Environment Variables Reference
 
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Known Limitations
-
-1. Data is sourced from public blockchain APIs - no guarantee of real-time delivery
-2. Etherscan free tier has rate limiting
-3. Historical data retrieval is limited to available API endpoints
-4. Wallet labeling is limited to known institutional addresses
-
-## Future Enhancements
-
-- WebSocket integration for real-time transaction streams
-- Advanced filtering and search functionality
-- Custom portfolio tracking
-- Alert notifications for large transactions
-- Transaction graph visualization
-- Multi-chain support (Layer 2, other blockchains)
-- Advanced analytics and machine learning patterns
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/feature-name`
-3. Commit changes: `git commit -am 'Add feature'`
-4. Push to branch: `git push origin feature/feature-name`
-5. Submit a pull request
-
-## Testing
-
-```bash
-npm run test           # Run unit tests
-npm run test:ui        # Run tests with UI
-npm run coverage       # Generate coverage report
-```
-
-## Linting
-
-```bash
-npm run lint           # Run ESLint
-npm run lint:fix       # Auto-fix lint issues
-```
-
-## Environment Variables
-
-| Variable | Description | Required |
-|----------|-------------|----------|
-| VITE_ETHERSCAN_API_KEY | Etherscan API authentication key | Yes |
-| VITE_COINGECKO_API_KEY | CoinGecko API authentication key | No |
-| VERCEL_TOKEN | Vercel deployment token | Deployment only |
-| VERCEL_ORG_ID | Vercel organization identifier | Deployment only |
-| VERCEL_PROJECT_ID | Vercel project identifier | Deployment only |
+| Variable | What It Does | Required? |
+|----------|--------------|-----------|
+| VITE_ETHERSCAN_API_KEY | Authenticates with Etherscan | Yes |
+| VITE_COINGECKO_API_KEY | Authenticates with CoinGecko | Nope |
+| VERCEL_TOKEN | For deploying to Vercel | Only for CI/CD |
+| VERCEL_ORG_ID | Your Vercel org | Only for CI/CD |
+| VERCEL_PROJECT_ID | Your Vercel project | Only for CI/CD |
 
 ## License
 
-MIT License - See LICENSE file for details
+OSL
 
-## Disclaimer
+## Links
 
-This application is for informational purposes only. It does not provide financial advice. The data displayed is sourced from public blockchain APIs and may not be real-time or complete. Users should verify information independently before making any decisions.
-
-## Support
-
-For issues, questions, or contributions, please open an issue on GitHub.
-
-## References
-
-- [Etherscan API Documentation](https://docs.etherscan.io/)
-- [CoinGecko API Documentation](https://www.coingecko.com/en/api/documentation)
-- [React Documentation](https://react.dev)
-- [Vite Documentation](https://vitejs.dev)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [Etherscan Docs](https://docs.etherscan.io/)
+- [CoinGecko Docs](https://www.coingecko.com/en/api/documentation)
+- [React](https://react.dev)
+- [Vite](https://vitejs.dev)
+- [Tailwind](https://tailwindcss.com/docs)
