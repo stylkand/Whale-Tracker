@@ -4,14 +4,6 @@
   "installCommand": "npm ci",
   "framework": "vite",
   "nodeVersion": "22.x",
-  "env": {
-    "VITE_ETHERSCAN_API_KEY": "@etherscan_api_key"
-  },
-  "build": {
-    "env": {
-      "VITE_ETHERSCAN_API_KEY": "@etherscan_api_key"
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",

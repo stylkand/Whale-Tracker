@@ -1,4 +1,4 @@
-const ETHERSCAN_API = 'https://api.etherscan.io/api'
+const ETHERSCAN_API = 'https://api.etherscan.io/v2/api?chainid=1'
 const ETHERSCAN_KEY = import.meta.env.VITE_ETHERSCAN_API_KEY
 
 const KNOWN_ADDRESSES = {
@@ -33,7 +33,7 @@ export async function getLatestTransactions(minValue = 1e18) {
   try {
     // Get latest block number first
     const blockResponse = await fetch(
-      `${ETHERSCAN_API}?module=proxy&action=eth_blockNumber&apikey=${ETHERSCAN_KEY}`
+      `${ETHERSCAN_API}&module=proxy&action=eth_blockNumber&apikey=${ETHERSCAN_KEY}`
     )
 
     if (!blockResponse.ok) {
@@ -52,7 +52,7 @@ export async function getLatestTransactions(minValue = 1e18) {
     // Fetch block transactions
     const blockNumber = blockData.result
     const txResponse = await fetch(
-      `${ETHERSCAN_API}?module=proxy&action=eth_getBlockByNumber&tag=${blockNumber}&boolean=true&apikey=${ETHERSCAN_KEY}`
+      `${ETHERSCAN_API}&module=proxy&action=eth_getBlockByNumber&tag=${blockNumber}&boolean=true&apikey=${ETHERSCAN_KEY}`
     )
 
     if (!txResponse.ok) {
@@ -122,7 +122,7 @@ export async function getAddressBalance(address) {
 
   try {
     const response = await fetch(
-      `${ETHERSCAN_API}?module=account&action=balance&address=${address}&tag=latest&apikey=${ETHERSCAN_KEY}`
+      `${ETHERSCAN_API}&module=account&action=balance&address=${address}&tag=latest&apikey=${ETHERSCAN_KEY}`
     )
 
     if (!response.ok) {
@@ -159,7 +159,7 @@ export async function getTransaction(hash) {
 
   try {
     const response = await fetch(
-      `${ETHERSCAN_API}?module=proxy&action=eth_getTransactionByHash&txhash=${hash}&apikey=${ETHERSCAN_KEY}`
+      `${ETHERSCAN_API}&module=proxy&action=eth_getTransactionByHash&txhash=${hash}&apikey=${ETHERSCAN_KEY}`
     )
 
     if (!response.ok) {
@@ -198,7 +198,7 @@ export async function getAccountTransactions(address, startBlock = 0, endBlock =
 
   try {
     const response = await fetch(
-      `${ETHERSCAN_API}?module=account&action=txlist&address=${address}&startblock=${startBlock}&endblock=${endBlock}&sort=desc&apikey=${ETHERSCAN_KEY}`
+      `${ETHERSCAN_API}&module=account&action=txlist&address=${address}&startblock=${startBlock}&endblock=${endBlock}&sort=desc&apikey=${ETHERSCAN_KEY}`
     )
 
     if (!response.ok) {
