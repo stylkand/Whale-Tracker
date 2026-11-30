@@ -2,6 +2,8 @@
 
 A blockchain transaction monitoring app that watches for large Ethereum trades (Whales).
 
+<img width="2160" height="1494" alt="screenshot" src="https://github.com/user-attachments/assets/8f6872a4-d081-4d42-8745-747449f4ee1a" />
+
 ## What This Does
 
 Whale Tracker is basically a dashboard for tracking big money moves on Ethereum. It pulls data from public blockchain APIs and shows you:
